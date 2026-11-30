@@ -138,20 +138,23 @@ def git_hooks_dir(root: Path) -> Path:
 
 
 def install_git_hook(root: Path) -> int:
-    """Install the Coding-Agent prepare-commit-msg hook into the repo."""
-    hook_src = Path(__file__).parent / "prepare-commit-msg.sh"
-    if not hook_src.exists():
-        print(f"missing hook template next to this script: {hook_src}", file=sys.stderr)
-        return 1
+    """Install the Coding-Agent prepare-commit-msg hook and the secret-scan
+    pre-commit hook into the repo. Existing hooks are never overwritten."""
     hooks_dir = git_hooks_dir(root)
     hooks_dir.mkdir(parents=True, exist_ok=True)
-    dest = hooks_dir / "prepare-commit-msg"
-    if dest.exists():
-        print(f"exists, skipped: {dest}")
-        return 0
-    dest.write_text(hook_src.read_text(encoding="utf-8"), encoding="utf-8")
-    dest.chmod(dest.stat().st_mode | 0o755)
-    print(f"created: {dest}")
+    for name, template in (("prepare-commit-msg", "prepare-commit-msg.sh"),
+                           ("pre-commit", "pre-commit-secrets.sh")):
+        hook_src = Path(__file__).parent / template
+        if not hook_src.exists():
+            print(f"missing hook template next to this script: {hook_src}", file=sys.stderr)
+            return 1
+        dest = hooks_dir / name
+        if dest.exists():
+            print(f"exists, skipped: {dest}")
+            continue
+        dest.write_text(hook_src.read_text(encoding="utf-8"), encoding="utf-8")
+        dest.chmod(dest.stat().st_mode | 0o755)
+        print(f"created: {dest}")
     return 0
 
 

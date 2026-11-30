@@ -9,6 +9,7 @@ import os
 import pathlib
 import sqlite3
 import sys
+import subprocess
 import tempfile
 import unittest
 
@@ -731,6 +732,74 @@ class TestLoadEntriesFallback(unittest.TestCase):
             }])
             entries = _with_home(td, lambda: _mod.load_entries())
             self.assertEqual(entries[0]["basis"], "provider")
+
+
+class TestSecretScanHook(unittest.TestCase):
+    """The pre-commit secret scan: embedded copy in sync, installed alongside
+    the trailer hook, and it blocks a staged secret without echoing it."""
+
+    CANONICAL = (pathlib.Path(__file__).parent.parent / "skills" / "project-scaffold"
+                 / "pre-commit-secrets.sh")
+
+    @staticmethod
+    def _git(repo, *args):
+        return subprocess.run(["git", "-C", str(repo), *args], capture_output=True, text=True)
+
+    def _init_repo(self, tmpdir):
+        repo = pathlib.Path(tmpdir) / "repo"
+        repo.mkdir()
+        self._git(repo, "init", "-q")
+        self._git(repo, "config", "user.email", "t@example.com")
+        self._git(repo, "config", "user.name", "t")
+        _mod.cmd_install_git_hook(str(repo))
+        return repo
+
+    def test_embedded_hook_matches_canonical_file(self):
+        self.assertEqual(_mod.GIT_HOOK_PRE_COMMIT_SECRETS,
+                         self.CANONICAL.read_text(encoding="utf-8"),
+                         "claudia.py GIT_HOOK_PRE_COMMIT_SECRETS drifted from "
+                         "skills/project-scaffold/pre-commit-secrets.sh")
+
+    def test_install_writes_executable_pre_commit(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            repo = self._init_repo(tmpdir)
+            hook = repo / ".git" / "hooks" / "pre-commit"
+            self.assertTrue(hook.exists())
+            self.assertTrue(hook.stat().st_mode & 0o111)
+
+    def test_blocks_staged_secret_without_echoing_it(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            repo = self._init_repo(tmpdir)
+            # Built at runtime so no secret-shaped literal lives in this file.
+            secret = "sk-ant-" + "abcdefghijklmnopqrstuvwxyz0123"
+            (repo / "a.py").write_text(f'key = "{secret}"\n', encoding="utf-8")
+            self._git(repo, "add", "a.py")
+            r = self._git(repo, "commit", "-m", "x")
+            self.assertNotEqual(r.returncode, 0)
+            self.assertIn("possible Anthropic API key", r.stderr)
+            self.assertNotIn(secret, r.stderr + r.stdout)
+
+    def test_allows_clean_commit_and_marked_false_positive(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            repo = self._init_repo(tmpdir)
+            (repo / "ok.txt").write_text("nothing secret here\n", encoding="utf-8")
+            self._git(repo, "add", "ok.txt")
+            self.assertEqual(self._git(repo, "commit", "-m", "clean").returncode, 0)
+            marked = "sk-ant-" + "abcdefghijklmnopqrstuvwxyz0123"
+            (repo / "fp.py").write_text(f'k = "{marked}"  # allow-secret\n', encoding="utf-8")
+            self._git(repo, "add", "fp.py")
+            self.assertEqual(self._git(repo, "commit", "-m", "fp").returncode, 0)
+
+    def test_blocks_private_key_header_and_env_file(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            repo = self._init_repo(tmpdir)
+            (repo / "k.txt").write_text("-----BEGIN " + "RSA PRIVATE KEY-----\n", encoding="utf-8")
+            self._git(repo, "add", "k.txt")
+            self.assertNotEqual(self._git(repo, "commit", "-m", "k").returncode, 0)
+            self._git(repo, "reset", "-q")
+            (repo / ".env").write_text("A=1\n", encoding="utf-8")
+            self._git(repo, "add", ".env")
+            self.assertNotEqual(self._git(repo, "commit", "-m", "e").returncode, 0)
 
 
 if __name__ == "__main__":
