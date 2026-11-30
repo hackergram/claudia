@@ -44,6 +44,11 @@
 - [ ] Re-check whether Claude Code's permission-bypass mode refuses root on the pinned version (ADR-008 assumes it may; unverified) and whether `coder` mode needs a system-wide `uv`
 - [ ] Container lab image for heavy stacks (telephony/IVR, MongoDB) — parked, `FROM` the daily image ([#24](https://github.com/hackergram/claudia/issues/24))
 - [ ] Reword the "must run on system `/usr/bin/python3`" constraint (CLAUDE.md, `docs/installation.md`) — real intent is stdlib-only/no venv ([#25](https://github.com/hackergram/claudia/issues/25))
+- [x] Pre-commit secret scan installed with the git hook (`skills/project-scaffold/pre-commit-secrets.sh`, embedded in `claudia.py`, `docs/secret-scanning.md`)
+- [ ] ADR-010 — `AGENTS.md` as canonical instruction file, `CLAUDE.md` as pointer — **Proposed**, discussion [#30](https://github.com/hackergram/claudia/issues/30)
+- [ ] ADR-011 — container rollback runbook, disable auto-update, managed-policy file — **Proposed**, discussion [#31](https://github.com/hackergram/claudia/issues/31)
+- [ ] ADR-012 — conflict strategy for several agents on one repo — **Proposed**, discussion [#32](https://github.com/hackergram/claudia/issues/32)
+- [ ] ADR-013 — which Swamp concepts to keep — **Proposed**, discussion [#33](https://github.com/hackergram/claudia/issues/33)
 - [ ] Automate pin bumps (Renovate/Dependabot-style) for `versions.env` — follow-up to ADR-009, not filed yet
 - [ ] OpenCode session integrity — confirm live/partial session rows in `opencode.db` and whether `session` token fields ever lag (watch item)
 - [ ] Multi-machine support — aggregate JSONL from remote machines via SSH or shared mount

@@ -1,6 +1,6 @@
 # ADR-011: Document container rollback; disable auto-update; ship a managed-policy file
 
-**Status:** Proposed — pending discussion (issue link added below once filed)
+**Status:** Proposed — pending discussion in [#31](https://github.com/hackergram/claudia/issues/31)
 
 ## Context
 

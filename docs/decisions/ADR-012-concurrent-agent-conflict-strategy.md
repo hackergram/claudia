@@ -1,6 +1,6 @@
 # ADR-012: Conflict strategy when several coding agents work on one repo
 
-**Status:** Proposed — pending discussion (issue link added below once filed)
+**Status:** Proposed — pending discussion in [#32](https://github.com/hackergram/claudia/issues/32)
 
 ## Context
 

@@ -1,6 +1,6 @@
 # ADR-013: Borrow selected ideas from Swamp; do not adopt the tool
 
-**Status:** Proposed — pending discussion (issue link added below once filed)
+**Status:** Proposed — pending discussion in [#33](https://github.com/hackergram/claudia/issues/33)
 
 ## Context
 

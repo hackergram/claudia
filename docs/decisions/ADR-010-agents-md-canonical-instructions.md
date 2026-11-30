@@ -1,6 +1,6 @@
 # ADR-010: Make AGENTS.md the canonical agent-instruction file; CLAUDE.md points at it
 
-**Status:** Proposed — pending discussion (issue link added below once filed)
+**Status:** Proposed — pending discussion in [#30](https://github.com/hackergram/claudia/issues/30)
 
 ## Context
 
