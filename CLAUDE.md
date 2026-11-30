@@ -39,7 +39,11 @@ claudia/
 │       ├── ADR-006-coder-session-index.md
 │       ├── ADR-007-agent-model-trailer.md
 │       ├── ADR-008-container-runs-as-root.md
-│       └── ADR-009-container-toolchain-pinning.md
+│       ├── ADR-009-container-toolchain-pinning.md
+│       ├── ADR-010-agents-md-canonical-instructions.md      (Proposed)
+│       ├── ADR-011-container-rollback-and-managed-policy.md (Proposed)
+│       ├── ADR-012-concurrent-agent-conflict-strategy.md    (Proposed)
+│       └── ADR-013-swamp-concepts-to-adopt.md               (Proposed)
 ├── tasks/
 │   ├── todo.md              # Current and upcoming work
 │   └── lessons.md           # Dated discoveries and gotchas
