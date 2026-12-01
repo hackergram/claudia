@@ -1,6 +1,6 @@
 # ADR-015: Offer a hardened container profile alongside the root default
 
-**Status:** Proposed — pending discussion (issue link added below once filed)
+**Status:** Proposed — pending discussion in [#35](https://github.com/hackergram/claudia/issues/35)
 
 ## Context
 

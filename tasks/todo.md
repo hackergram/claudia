@@ -49,6 +49,8 @@
 - [ ] ADR-011 — container rollback runbook, disable auto-update, managed-policy file — **Proposed**, discussion [#31](https://github.com/hackergram/claudia/issues/31)
 - [ ] ADR-012 — conflict strategy for several agents on one repo — **Proposed**, discussion [#32](https://github.com/hackergram/claudia/issues/32)
 - [ ] ADR-013 — which Swamp concepts to keep — **Proposed**, discussion [#33](https://github.com/hackergram/claudia/issues/33)
+- [ ] ADR-014 — tool-neutral `scripts/agent-wt` worktree helper — **Proposed**, discussion [#34](https://github.com/hackergram/claudia/issues/34)
+- [ ] ADR-015 — `XPAL_PROFILE=root|hardened` container profile — **Proposed**, discussion [#35](https://github.com/hackergram/claudia/issues/35)
 - [ ] Automate pin bumps (Renovate/Dependabot-style) for `versions.env` — follow-up to ADR-009, not filed yet
 - [ ] OpenCode session integrity — confirm live/partial session rows in `opencode.db` and whether `session` token fields ever lag (watch item)
 - [ ] Multi-machine support — aggregate JSONL from remote machines via SSH or shared mount

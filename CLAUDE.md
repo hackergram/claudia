@@ -43,7 +43,9 @@ claudia/
 │       ├── ADR-010-agents-md-canonical-instructions.md      (Proposed)
 │       ├── ADR-011-container-rollback-and-managed-policy.md (Proposed)
 │       ├── ADR-012-concurrent-agent-conflict-strategy.md    (Proposed)
-│       └── ADR-013-swamp-concepts-to-adopt.md               (Proposed)
+│       ├── ADR-013-swamp-concepts-to-adopt.md               (Proposed)
+│       ├── ADR-014-agent-worktree-helper.md                 (Proposed)
+│       └── ADR-015-container-hardened-profile.md            (Proposed)
 ├── tasks/
 │   ├── todo.md              # Current and upcoming work
 │   └── lessons.md           # Dated discoveries and gotchas

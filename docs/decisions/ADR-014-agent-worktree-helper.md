@@ -1,6 +1,6 @@
 # ADR-014: A small tool-neutral helper to give each agent its own worktree
 
-**Status:** Proposed — pending discussion (issue link added below once filed)
+**Status:** Proposed — pending discussion in [#34](https://github.com/hackergram/claudia/issues/34)
 
 ## Context
 
