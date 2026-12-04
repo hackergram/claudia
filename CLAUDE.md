@@ -28,6 +28,7 @@ claudia/
 │   ├── container-env.md     # Containerized dev environment
 │   ├── agent-tagging.md     # Coding-Agent commit trailers
 │   ├── troubleshooting.md   # Common problems and fixes
+│   ├── best-practices.md    # Working conventions for dev runs
 │   ├── filing-issues.md     # How to file issues + contribute
 │   └── decisions/           # ADRs — read before changing core approach
 │       ├── ADR-001-local-jsonl-parsing.md
@@ -36,7 +37,15 @@ claudia/
 │       ├── ADR-004-guided-portable-setup.md
 │       ├── ADR-005-agent-git-trailers.md
 │       ├── ADR-006-coder-session-index.md
-│       └── ADR-007-agent-model-trailer.md
+│       ├── ADR-007-agent-model-trailer.md
+│       ├── ADR-008-container-runs-as-root.md
+│       ├── ADR-009-container-toolchain-pinning.md
+│       ├── ADR-010-agents-md-canonical-instructions.md      (Proposed)
+│       ├── ADR-011-container-rollback-and-managed-policy.md (Proposed)
+│       ├── ADR-012-concurrent-agent-conflict-strategy.md    (Proposed)
+│       ├── ADR-013-swamp-concepts-to-adopt.md               (Proposed)
+│       ├── ADR-014-agent-worktree-helper.md                 (Proposed)
+│       └── ADR-015-container-hardened-profile.md            (Proposed)
 ├── tasks/
 │   ├── todo.md              # Current and upcoming work
 │   └── lessons.md           # Dated discoveries and gotchas
@@ -83,6 +92,15 @@ cross-repo or multi-machine phases, use a GitHub Project board. Full guidance:
   first. Sweep the open list at each release, CHANGELOG entry, or phase end.
 
 Full guidance: `docs/filing-issues.md` → "Closing issues".
+
+## Ending a dev run
+
+**Always end a dev run on something a human can test.** Finish with a *try it*
+block — the exact commands, what must be running first, what to expect, what was
+verified versus not run, and how to clean up. If the real environment is
+unavailable, end on the written-but-unrun test and the one step that unblocks
+it; never report unrun work as verified. Full guidance:
+`docs/best-practices.md`.
 
 ## Coding standards
 
@@ -132,6 +150,10 @@ API integration approach. Key decisions:
 - ADR-003: Anthropic Admin API for cross-verification
 - ADR-006: Coder session index (`claudia index`) — agent-agnostic per-session
   token ledger; read it before touching the ledger schema or counting logic
+- ADR-008: The dev container runs as root by default (`coder` is an opt-in
+  fallback) — read it before changing the container's user or mount handling
+- ADR-009: Container toolchain is pinned in `containerconf/versions.env`; builds
+  record what they contain — bump pins there, not in the Containerfile
 
 ### Chat loop workflow for ADR decisions
 
